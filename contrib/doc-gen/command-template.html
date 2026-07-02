@@ -3,6 +3,8 @@ name: {{.Name}}
 btcversion: {{.Version}}
 btcgroup: {{.Group}}
 permalink: {{.Permalink}}
----
+{{if .Structured}}structured: true
+{{end}}{{if .Raw}}rawpage: true
+{{end}}---
 
 {{.Description}}
