@@ -1,0 +1,26 @@
+---
+name: setban
+btcversion: 32.0.0
+btcgroup: network
+permalink: en/doc/32.0.0/rpc/network/setban/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">network</span></p>
+  <pre class="rpc-synopsis">setban &#34;subnet&#34; &#34;command&#34; ( bantime absolute )</pre>
+  <div class="rpc-description"><p>Attempts to add or remove an IP/Subnet from the banned list.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">subnet</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The IP/Subnet (see getpeerinfo for nodes IP) with an optional netmask (default is /32 = single IP)</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">command</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">&#39;add&#39; to add an IP/Subnet to the list, &#39;remove&#39; to remove an IP/Subnet from the list</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">bantime</code> <span class="rpc-type">(number, optional, default=0)</span> <span class="rpc-desc">time in seconds how long (or until when if [absolute] is set) the IP is banned (0 or empty means using the default time of 24h which can also be overwritten by the -bantime startup argument)</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">absolute</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">If set, the bantime must be an absolute timestamp expressed in UNIX epoch time</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(null)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli setban &#34;192.168.0.6&#34; &#34;add&#34; 86400
+&gt; bitcoin-cli setban &#34;192.168.0.0/24&#34; &#34;add&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;setban&#34;, &#34;params&#34;: [&#34;192.168.0.6&#34;, &#34;add&#34;, 86400]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

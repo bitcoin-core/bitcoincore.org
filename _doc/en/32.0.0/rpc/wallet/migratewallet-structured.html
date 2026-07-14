@@ -1,0 +1,30 @@
+---
+name: migratewallet
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/migratewallet/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">migratewallet ( &#34;wallet_name&#34; &#34;passphrase&#34; load_wallet )</pre>
+  <div class="rpc-description"><p>Migrate the wallet to a descriptor wallet. A new wallet backup will need to be made.</p><p>The migration process will create a backup of the wallet before migrating. This backup file will be named &lt;wallet name&gt;-&lt;timestamp&gt;.legacy.bak and can be found in the directory for this wallet. In the event of an incorrect migration, the backup can be restored using restorewallet. Encrypted wallets must have the passphrase provided as an argument to this call.</p><p>This RPC may take a long time to complete. Increasing the RPC client timeout is recommended.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">wallet_name</code> <span class="rpc-type">(string, optional, default=the wallet name from the RPC endpoint)</span> <span class="rpc-desc">The name of the wallet to migrate. If provided both here and in the RPC endpoint, the two must be identical.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">passphrase</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The wallet passphrase</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">load_wallet</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">Load the wallet after migration.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">wallet_name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The name of the primary migrated wallet</span></li>
+  <li><code class="rpc-key">watchonly_name</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The name of the migrated wallet containing the watchonly scripts</span></li>
+  <li><code class="rpc-key">solvables_name</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The name of the migrated wallet containing solvable but not watched scripts</span></li>
+  <li><code class="rpc-key">backup_path</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The location of the backup of the original wallet</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli migratewallet 
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;migratewallet&#34;, &#34;params&#34;: []}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

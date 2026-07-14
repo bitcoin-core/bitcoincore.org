@@ -1,0 +1,29 @@
+---
+name: unloadwallet
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/unloadwallet/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">unloadwallet ( &#34;wallet_name&#34; load_on_startup )</pre>
+  <div class="rpc-description"><p>Unloads the wallet referenced by the request endpoint or the wallet_name argument. If both are specified, they must be identical.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">wallet_name</code> <span class="rpc-type">(string, optional, default=the wallet name from the RPC endpoint)</span> <span class="rpc-desc">The name of the wallet to unload. If provided both here and in the RPC endpoint, the two must be identical.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">load_on_startup</code> <span class="rpc-type">(boolean, optional)</span> <span class="rpc-desc">Save wallet name to persistent settings and load on startup. True to add wallet to startup list, false to remove, null to leave unchanged.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">warnings</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Warning messages, if any, related to unloading the wallet.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli unloadwallet wallet_name
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;unloadwallet&#34;, &#34;params&#34;: [&#34;wallet_name&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

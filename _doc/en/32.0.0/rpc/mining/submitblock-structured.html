@@ -1,0 +1,27 @@
+---
+name: submitblock
+btcversion: 32.0.0
+btcgroup: mining
+permalink: en/doc/32.0.0/rpc/mining/submitblock/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">mining</span></p>
+  <pre class="rpc-synopsis">submitblock &#34;hexdata&#34; ( &#34;dummy&#34; )</pre>
+  <div class="rpc-description"><p>Attempts to submit new block to network. See <a href="https://en.bitcoin.it/wiki/BIP_0022">https://en.bitcoin.it/wiki/BIP_0022</a> for full specification.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">hexdata</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the hex-encoded block data to submit</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">dummy</code> <span class="rpc-type">(string, optional, default=ignored)</span> <span class="rpc-desc">dummy value, for compatibility with BIP22. This value is ignored.</span> <span class="rpc-note">(positional placeholder)</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(one of)</span></p>
+<ul class="rpc-schema rpc-variants">
+  <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(null)</span> <span class="rpc-desc">If the block was accepted</span></li>
+  <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span> <span class="rpc-desc">Otherwise</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli submitblock &#34;mydata&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;submitblock&#34;, &#34;params&#34;: [&#34;mydata&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

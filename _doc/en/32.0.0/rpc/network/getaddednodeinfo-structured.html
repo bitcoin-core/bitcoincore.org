@@ -1,0 +1,37 @@
+---
+name: getaddednodeinfo
+btcversion: 32.0.0
+btcgroup: network
+permalink: en/doc/32.0.0/rpc/network/getaddednodeinfo/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">network</span></p>
+  <pre class="rpc-synopsis">getaddednodeinfo ( &#34;node&#34; )</pre>
+  <div class="rpc-description"><p>Returns information about the given added node, or all added nodes (note that onetry addnodes are not listed here)</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">node</code> <span class="rpc-type">(string, optional, default=all nodes)</span> <span class="rpc-desc">If provided, return information about this specific node, otherwise all nodes are returned.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(array)</span></p>
+<ul class="rpc-schema rpc-array">
+  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">addednode</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The node IP address or name (as provided to addnode)</span></li>
+      <li><code class="rpc-key">connected</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">If connected</span></li>
+      <li><code class="rpc-key">addresses</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">Only when connected = true</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+            <ul class="rpc-schema">
+              <li><code class="rpc-key">address</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The bitcoin server IP and port we&#39;re connected to</span></li>
+              <li><code class="rpc-key">connected</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">connection, inbound or outbound</span></li>
+            </ul></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getaddednodeinfo &#34;192.168.0.201&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getaddednodeinfo&#34;, &#34;params&#34;: [&#34;192.168.0.201&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

@@ -1,0 +1,25 @@
+---
+name: exportwatchonlywallet
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/exportwatchonlywallet/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">exportwatchonlywallet &#34;destination&#34;</pre>
+  <div class="rpc-description"><p>Creates a wallet file at the specified destination containing a watchonly version of the current wallet. This watchonly wallet contains the wallet&#39;s public descriptors, its transactions, and address book data. Descriptors that use hardened derivation will only have a limited number of derived keys included in the export due to hardened derivation requiring private keys. Descriptors with unhardened derivation do not have this limitation. The watchonly wallet can be imported into another node using &#39;restorewallet&#39;.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">destination</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The path to the filename the exported watchonly wallet will be saved to</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">exported_file</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The full path that the file has been exported to</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli exportwatchonlywallet &#34;/path/to/export.dat&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;exportwatchonlywallet&#34;, &#34;params&#34;: [&#34;/path/to/export.dat&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

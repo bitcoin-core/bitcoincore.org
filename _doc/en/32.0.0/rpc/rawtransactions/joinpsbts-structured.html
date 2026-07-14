@@ -1,0 +1,24 @@
+---
+name: joinpsbts
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/joinpsbts/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">joinpsbts [&#34;psbt&#34;,...]</pre>
+  <div class="rpc-description"><p>Joins multiple distinct version 0 PSBTs with different inputs and outputs into one version 0 PSBT with inputs and outputs from all of the PSBTs No input in any of the PSBTs can be in more than one of the PSBTs.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">txs</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">The base64 strings of partially signed transactions</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli joinpsbts &#34;psbt&#34;</pre>
+</div>

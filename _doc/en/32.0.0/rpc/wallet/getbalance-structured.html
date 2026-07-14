@@ -1,0 +1,32 @@
+---
+name: getbalance
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/getbalance/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">getbalance ( &#34;dummy&#34; minconf include_watchonly avoid_reuse )</pre>
+  <div class="rpc-description"><p>Returns the total available balance. The available balance is what the wallet considers currently spendable, and is thus affected by options which limit spendability such as -spendzeroconfchange.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">dummy</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">Remains for backward compatibility. Must be excluded or set to &#34;*&#34;.</span> <span class="rpc-note">(positional placeholder)</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">minconf</code> <span class="rpc-type">(number, optional, default=0)</span> <span class="rpc-desc">Only include transactions confirmed at least this many times.</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">include_watchonly</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">No longer used</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">avoid_reuse</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">(only available if avoid_reuse wallet flag is set) Do not include balance in dirty outputs; addresses are considered dirty if they have previously been used in a transaction.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(number, amount)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+The total amount in the wallet with 0 or more confirmations
+&gt; bitcoin-cli getbalance 
+
+The total amount in the wallet with at least 6 confirmations
+&gt; bitcoin-cli getbalance &#34;*&#34; 6
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getbalance&#34;, &#34;params&#34;: [&#34;*&#34;, 6]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

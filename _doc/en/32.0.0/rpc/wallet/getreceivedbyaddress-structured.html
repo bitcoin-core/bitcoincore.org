@@ -1,0 +1,37 @@
+---
+name: getreceivedbyaddress
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/getreceivedbyaddress/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">getreceivedbyaddress &#34;address&#34; ( minconf include_immature_coinbase )</pre>
+  <div class="rpc-description"><p>Returns the total amount received by the given address in transactions with at least minconf confirmations.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">address</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The bitcoin address for transactions.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">minconf</code> <span class="rpc-type">(number, optional, default=1)</span> <span class="rpc-desc">Only include transactions confirmed at least this many times.</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">include_immature_coinbase</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Include immature coinbase transactions.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(number, amount)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+The amount from transactions with at least 1 confirmation
+&gt; bitcoin-cli getreceivedbyaddress &#34;bc1q09vm5lfy0j5reeulh4x5752q25uqqvz34hufdl&#34;
+
+The amount including unconfirmed transactions, zero confirmations
+&gt; bitcoin-cli getreceivedbyaddress &#34;bc1q09vm5lfy0j5reeulh4x5752q25uqqvz34hufdl&#34; 0
+
+The amount with at least 6 confirmations
+&gt; bitcoin-cli getreceivedbyaddress &#34;bc1q09vm5lfy0j5reeulh4x5752q25uqqvz34hufdl&#34; 6
+
+The amount with at least 6 confirmations including immature coinbase outputs
+&gt; bitcoin-cli getreceivedbyaddress &#34;bc1q09vm5lfy0j5reeulh4x5752q25uqqvz34hufdl&#34; 6 true
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getreceivedbyaddress&#34;, &#34;params&#34;: [&#34;bc1q09vm5lfy0j5reeulh4x5752q25uqqvz34hufdl&#34;, 6]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

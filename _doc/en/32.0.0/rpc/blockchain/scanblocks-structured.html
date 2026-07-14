@@ -1,0 +1,72 @@
+---
+name: scanblocks
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/scanblocks/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">scanblocks &#34;action&#34; ( [scanobjects,...] start_height stop_height &#34;filtertype&#34; options )</pre>
+  <div class="rpc-description"><p>Return relevant blockhashes for given descriptors (requires blockfilterindex). This call may take several minutes. Make sure to use no RPC timeout (bitcoin-cli -rpcclienttimeout=0)</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">action</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The action to execute<br>&#34;start&#34; for starting a scan<br>&#34;abort&#34; for aborting the current scan (returns true when abort was successful)<br>&#34;status&#34; for progress report (in %) of the current scan</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">scanobjects</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Array of scan objects. Required for &#34;start&#34; action<br>Every scan object is either a string descriptor or an object:</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(one of)</span>
+        <ul class="rpc-schema rpc-variants">
+          <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(string)</span></li>
+          <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(object)</span>
+            <ul class="rpc-schema">
+              <li><code class="rpc-key">desc</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">An output descriptor</span></li>
+              <li><code class="rpc-key">range</code> <span class="rpc-type">(one of, optional, default=1000)</span> <span class="rpc-desc">The range of HD chain indexes to explore (either end or [begin,end])</span>
+                <ul class="rpc-schema rpc-variants">
+                  <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(number)</span></li>
+                  <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(array)</span>
+                    <ul class="rpc-schema">
+                      <li><code class="rpc-key">[0]</code> <span class="rpc-type">(number)</span></li>
+                      <li><code class="rpc-key">[1]</code> <span class="rpc-type">(number)</span></li>
+                    </ul></li>
+                </ul></li>
+            </ul></li>
+        </ul></li>
+    </ul></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">start_height</code> <span class="rpc-type">(number, optional, default=0)</span> <span class="rpc-desc">Height to start to scan from</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">stop_height</code> <span class="rpc-type">(number, optional, default=chain tip)</span> <span class="rpc-desc">Height to stop to scan</span></li>
+  <li><span class="rpc-argnum">5.</span> <code class="rpc-key">filtertype</code> <span class="rpc-type">(string, optional, default=&#34;basic&#34;)</span> <span class="rpc-desc">The type name of the filter</span></li>
+  <li><span class="rpc-argnum">6.</span> <code class="rpc-key">options</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-note">(fields may also be passed as named arguments)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">filter_false_positives</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Filter false positives (slower and may fail on pruned nodes). Otherwise they may occur at a rate of 1/M</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(one of)</span></p>
+<ul class="rpc-schema rpc-variants">
+  <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(null)</span> <span class="rpc-desc">when action==&#39;status&#39; and no scan is in progress - possibly already completed</span></li>
+  <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">When action==&#39;start&#39;; only returns after scan completes</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">from_height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The height we started the scan from</span></li>
+      <li><code class="rpc-key">to_height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The height we ended the scan at</span></li>
+      <li><code class="rpc-key">relevant_blocks</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">Blocks that may have matched a scanobject.</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+        </ul></li>
+      <li><code class="rpc-key">completed</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">true if the scan process was not aborted</span></li>
+    </ul></li>
+  <li><span class="rpc-variant">option 3</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">when action==&#39;status&#39; and a scan is currently in progress</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">progress</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Approximate percent complete</span></li>
+      <li><code class="rpc-key">current_height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Height of the block currently being scanned</span></li>
+    </ul></li>
+  <li><span class="rpc-variant">option 4</span> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">when action==&#39;abort&#39;</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli scanblocks start &#39;[&#34;addr(bcrt1q4u4nsgk6ug0sqz7r3rj9tykjxrsl0yy4d0wwte)&#34;]&#39; 300000
+&gt; bitcoin-cli scanblocks start &#39;[&#34;addr(bcrt1q4u4nsgk6ug0sqz7r3rj9tykjxrsl0yy4d0wwte)&#34;]&#39; 100 150 basic
+&gt; bitcoin-cli scanblocks status
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;scanblocks&#34;, &#34;params&#34;: [&#34;start&#34;, [&#34;addr(bcrt1q4u4nsgk6ug0sqz7r3rj9tykjxrsl0yy4d0wwte)&#34;], 300000]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;scanblocks&#34;, &#34;params&#34;: [&#34;start&#34;, [&#34;addr(bcrt1q4u4nsgk6ug0sqz7r3rj9tykjxrsl0yy4d0wwte)&#34;], 100, 150, &#34;basic&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;scanblocks&#34;, &#34;params&#34;: [&#34;status&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

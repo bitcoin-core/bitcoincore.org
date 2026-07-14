@@ -1,0 +1,23 @@
+---
+name: getnewaddress
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/getnewaddress/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">getnewaddress ( &#34;label&#34; &#34;address_type&#34; )</pre>
+  <div class="rpc-description"><p>Returns a new Bitcoin address for receiving payments. If &#39;label&#39; is specified, it is added to the address book so payments received with the address will be associated with &#39;label&#39;.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">label</code> <span class="rpc-type">(string, optional, default=&#34;&#34;)</span> <span class="rpc-desc">The label name for the address to be linked to. It can also be set to the empty string &#34;&#34; to represent the default label. The label does not need to exist, it will be created if there is no label by the given name.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">address_type</code> <span class="rpc-type">(string, optional, default=set by -addresstype)</span> <span class="rpc-desc">The address type to use. Options are &#34;legacy&#34;, &#34;p2sh-segwit&#34;, &#34;bech32&#34;, &#34;bech32m&#34;.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getnewaddress 
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getnewaddress&#34;, &#34;params&#34;: []}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

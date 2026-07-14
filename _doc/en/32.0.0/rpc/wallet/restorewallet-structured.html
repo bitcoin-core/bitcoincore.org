@@ -1,0 +1,33 @@
+---
+name: restorewallet
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/restorewallet/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">restorewallet &#34;wallet_name&#34; &#34;backup_file&#34; ( load_on_startup )</pre>
+  <div class="rpc-description"><p>Restores and loads a wallet from backup.</p><p>The rescan is significantly faster if block filters are available (using startup option &#34;-blockfilterindex=1&#34;).</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">wallet_name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The name that will be applied to the restored wallet</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">backup_file</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The backup file that will be used to restore the wallet.</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">load_on_startup</code> <span class="rpc-type">(boolean, optional)</span> <span class="rpc-desc">Save wallet name to persistent settings and load on startup. True to add wallet to startup list, false to remove, null to leave unchanged.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The wallet name if restored successfully.</span></li>
+  <li><code class="rpc-key">warnings</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Warning messages, if any, related to restoring and loading the wallet.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli restorewallet &#34;testwallet&#34; &#34;home\backups\backup-file.bak&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;restorewallet&#34;, &#34;params&#34;: [&#34;testwallet&#34;, &#34;home\\backups\\backup-file.bak&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; bitcoin-cli -named restorewallet wallet_name=testwallet backup_file=home\backups\backup-file.bak load_on_startup=true
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;restorewallet&#34;, &#34;params&#34;: {&#34;wallet_name&#34;:&#34;testwallet&#34;,&#34;backup_file&#34;:&#34;home\\backups\\backup-file.bak&#34;,&#34;load_on_startup&#34;:true}}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>
