@@ -126,6 +126,10 @@
 		> li {
 			padding-left: 1.5em;
 		}
+
+		> li > .rpc-fold {
+			left: 0.35em;
+		}
 	}
 
 	.rpc-argnum {
@@ -162,8 +166,9 @@
 
 		li {
 			margin: 0;
-			padding: 0.28em 0.45em;
+			padding: 0.28em 0.45em 0.28em 1.3em;
 			border-radius: 3px;
+			position: relative;
 		}
 
 		li:not(:has(> ul)):hover {
@@ -174,6 +179,44 @@
 			margin: 0.15em 0 0.2em 0.1em;
 			border-left-color: lighten($basecolor, 68%);
 		}
+	}
+
+	/* Fold toggle, added by main.js to rows with children. The triangle
+	   points down when expanded and right when collapsed. */
+	.rpc-fold {
+		position: absolute;
+		left: 0.15em;
+		top: 0.34em;
+		width: 1em;
+		height: 1em;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	.rpc-fold::before {
+		content: "";
+		position: absolute;
+		left: 0.3em;
+		top: 0.25em;
+		border-left: 0.35em solid lighten($textcolor, 40%);
+		border-top: 0.28em solid transparent;
+		border-bottom: 0.28em solid transparent;
+		transform: rotate(90deg);
+		transition: transform 0.1s ease-in-out;
+	}
+
+	.rpc-fold:hover::before {
+		border-left-color: $textcolor;
+	}
+
+	li.rpc-collapsed > .rpc-fold::before {
+		transform: none;
+	}
+
+	li.rpc-collapsed > ul.rpc-schema {
+		display: none;
 	}
 
 	ul.rpc-variants > li {
