@@ -90,3 +90,27 @@ $(function() {
     }
   })
 });
+
+// RPC docs copy button on the plaintext box
+$(function() {
+  if (!navigator.clipboard) {
+    return;
+  }
+  $(".doc figure.highlight").each(function(){
+    var box = $(this);
+    var text = box.find("pre").text();
+    var button = $('<button type="button" class="rpc-copy" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="fa fa-copy"></i></button>');
+    var showIcon = function(icon){
+      button.html('<i class="fa fa-' + icon + '"></i>');
+    };
+    button.click(function(){
+      navigator.clipboard.writeText(text).then(
+        function(){ showIcon("check"); },
+        function(){ showIcon("times"); }
+      ).then(function(){
+        setTimeout(function(){ showIcon("copy"); }, 1200);
+      });
+    });
+    box.wrap('<div class="rpc-copy-host"></div>').after(button);
+  });
+});
