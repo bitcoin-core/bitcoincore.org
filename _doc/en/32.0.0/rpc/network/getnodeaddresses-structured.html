@@ -1,0 +1,36 @@
+---
+name: getnodeaddresses
+btcversion: 32.0.0
+btcgroup: network
+permalink: en/doc/32.0.0/rpc/network/getnodeaddresses/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">network</span></p>
+  <pre class="rpc-synopsis">getnodeaddresses ( count &#34;network&#34; )</pre>
+  <div class="rpc-description"><p>Return known addresses, after filtering for quality and recency. These can potentially be used to find new peers in the network. The total number of addresses known to the node may be higher.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">count</code> <span class="rpc-type">(number, optional, default=1)</span> <span class="rpc-desc">The maximum number of addresses to return. Specify 0 to return all known addresses.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">network</code> <span class="rpc-type">(string, optional, default=all networks)</span> <span class="rpc-desc">Return only addresses of the specified network. Can be one of: ipv4, ipv6, onion, i2p, cjdns.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(array)</span></p>
+<ul class="rpc-schema rpc-array">
+  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">time</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The UNIX epoch time when the node was last seen</span></li>
+      <li><code class="rpc-key">services</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The services offered by the node</span></li>
+      <li><code class="rpc-key">address</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The address of the node</span></li>
+      <li><code class="rpc-key">port</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The port number of the node</span></li>
+      <li><code class="rpc-key">network</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The network (ipv4, ipv6, onion, i2p, cjdns) the node connected through</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getnodeaddresses 8
+&gt; bitcoin-cli getnodeaddresses 4 &#34;i2p&#34;
+&gt; bitcoin-cli -named getnodeaddresses network=onion count=12
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getnodeaddresses&#34;, &#34;params&#34;: [8]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getnodeaddresses&#34;, &#34;params&#34;: [4, &#34;i2p&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

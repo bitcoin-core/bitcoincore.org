@@ -1,0 +1,32 @@
+---
+name: logging
+btcversion: 32.0.0
+btcgroup: control
+permalink: en/doc/32.0.0/rpc/control/logging/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">control</span></p>
+  <pre class="rpc-synopsis">logging ( [&#34;include_category&#34;,...] [&#34;exclude_category&#34;,...] )</pre>
+  <div class="rpc-description"><p>Gets and sets the logging configuration. When called without an argument, returns the list of categories with status that are currently being debug logged or not. When called with arguments, adds or removes categories from debug logging and return the lists above. The arguments are evaluated in order &#34;include&#34;, &#34;exclude&#34;. If an item is both included and excluded, it will thus end up being excluded. The valid logging categories are: addrman, bench, blockstorage, cmpctblock, coindb, estimatefee, http, i2p, ipc, kernel, leveldb, mempool, mempoolrej, mining, net, privatebroadcast, proxy, prune, qt, rand, reindex, rpc, scan, selectcoins, tor, txpackages, txreconciliation, validation, walletdb, zmq In addition, the following are available as category names with special meanings:<br>&nbsp;&nbsp;- &#34;all&#34;,  &#34;1&#34; : represent all logging categories.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">include</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">The categories to add to debug logging</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">exclude</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">The categories to remove from debug logging</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">...</code> <span class="rpc-type">(boolean, optional)</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli logging &#34;[\&#34;all\&#34;]&#34; &#34;[\&#34;http\&#34;]&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;logging&#34;, &#34;params&#34;: [[&#34;all&#34;], [&#34;leveldb&#34;]]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

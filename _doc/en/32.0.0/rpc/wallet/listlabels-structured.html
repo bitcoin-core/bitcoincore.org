@@ -1,0 +1,35 @@
+---
+name: listlabels
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/listlabels/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">listlabels ( &#34;purpose&#34; )</pre>
+  <div class="rpc-description"><p>Returns the list of all labels, or labels that are assigned to addresses with a specific purpose.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">purpose</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">Address purpose to list labels for (&#39;send&#39;,&#39;receive&#39;). An empty string is the same as not providing this argument.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(array)</span></p>
+<ul class="rpc-schema rpc-array">
+  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+List all labels
+&gt; bitcoin-cli listlabels 
+
+List labels that have receiving addresses
+&gt; bitcoin-cli listlabels receive
+
+List labels that have sending addresses
+&gt; bitcoin-cli listlabels send
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;listlabels&#34;, &#34;params&#34;: [&#34;receive&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

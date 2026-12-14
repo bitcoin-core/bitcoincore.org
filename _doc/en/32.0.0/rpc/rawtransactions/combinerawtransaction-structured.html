@@ -1,0 +1,24 @@
+---
+name: combinerawtransaction
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/combinerawtransaction/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">combinerawtransaction [&#34;hexstring&#34;,...]</pre>
+  <div class="rpc-description"><p>Combine multiple partially signed transactions into one transaction. The combined transaction may be another partially signed transaction or a fully signed transaction.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">txs</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">The hex strings of partially signed transactions</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli combinerawtransaction &#39;[&#34;myhex1&#34;, &#34;myhex2&#34;, &#34;myhex3&#34;]&#39;</pre>
+</div>

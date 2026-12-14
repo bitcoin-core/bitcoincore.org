@@ -1,0 +1,30 @@
+---
+name: walletpassphrase
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/walletpassphrase/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">walletpassphrase &#34;passphrase&#34; timeout</pre>
+  <div class="rpc-description"><p>Stores the wallet decryption key in memory for &#39;timeout&#39; seconds. This is needed prior to performing transactions related to private keys such as sending bitcoins</p><p>Note: Issuing the walletpassphrase command while the wallet is already unlocked will set a new unlock time that overrides the old one.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">passphrase</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The wallet passphrase</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">timeout</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The time to keep the decryption key in seconds; capped at 100000000 (~3 years).</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(null)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+Unlock the wallet for 60 seconds
+&gt; bitcoin-cli walletpassphrase &#34;my pass phrase&#34; 60
+
+Lock the wallet again (before 60 seconds)
+&gt; bitcoin-cli walletlock 
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;walletpassphrase&#34;, &#34;params&#34;: [&#34;my pass phrase&#34;, 60]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

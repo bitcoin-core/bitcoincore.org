@@ -1,0 +1,29 @@
+---
+name: converttopsbt
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/converttopsbt/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">converttopsbt &#34;hexstring&#34; ( permitsigdata iswitness psbt_version )</pre>
+  <div class="rpc-description"><p>Converts a network serialized transaction to a PSBT. This should be used only with createrawtransaction and fundrawtransaction createpsbt and walletcreatefundedpsbt should be used for new applications.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">hexstring</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hex string of a raw transaction</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">permitsigdata</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">If true, any signatures in the input will be discarded and conversion<br>                              will continue. If false, RPC will fail if any signatures are present.</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">iswitness</code> <span class="rpc-type">(boolean, optional, default=depends on heuristic tests)</span> <span class="rpc-desc">Whether the transaction hex is a serialized witness transaction.<br>If iswitness is not present, heuristic tests will be used in decoding.<br>If true, only witness deserialization will be tried.<br>If false, only non-witness deserialization will be tried.<br>This boolean should reflect whether the transaction has inputs<br>(e.g. fully valid, or on-chain transactions), if known by the caller.</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">psbt_version</code> <span class="rpc-type">(number, optional, default=2)</span> <span class="rpc-desc">The PSBT version number to use.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+Create a transaction
+&gt; bitcoin-cli createrawtransaction &#34;[{\&#34;txid\&#34;:\&#34;myid\&#34;,\&#34;vout\&#34;:0}]&#34; &#34;[{\&#34;data\&#34;:\&#34;00010203\&#34;}]&#34;
+
+Convert the transaction to a PSBT
+&gt; bitcoin-cli converttopsbt &#34;rawtransaction&#34;</pre>
+</div>

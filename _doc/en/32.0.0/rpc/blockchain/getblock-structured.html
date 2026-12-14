@@ -1,0 +1,234 @@
+---
+name: getblock
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/getblock/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">getblock &#34;blockhash&#34; ( verbosity )</pre>
+  <div class="rpc-description"><p>If verbosity is 0, returns a string that is serialized, hex-encoded data for block &#39;hash&#39;. If verbosity is 1, returns an Object with information about block &lt;hash&gt;. If verbosity is 2, returns an Object with information about block &lt;hash&gt; and information about each transaction. If verbosity is 3, returns an Object with information about block &lt;hash&gt; and information about each transaction, including prevout information for inputs (only for unpruned blocks in the current best chain).</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">blockhash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block hash</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">verbosity</code> <span class="rpc-type">(any, optional, default=1)</span> <span class="rpc-desc">0 for hex-encoded data, 1 for a JSON object, 2 for JSON object with transaction data, and 3 for JSON object with transaction data including prevout information for inputs</span> <span class="rpc-note">(alias: verbose)</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(one of)</span></p>
+<ul class="rpc-schema rpc-variants">
+  <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(string)</span> <span class="rpc-desc">for verbosity = 0</span></li>
+  <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">for verbosity = 1</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the block hash (same as provided)</span></li>
+      <li><code class="rpc-key">confirmations</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of confirmations, or -1 if the block is not on the main chain</span></li>
+      <li><code class="rpc-key">size</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block size</span></li>
+      <li><code class="rpc-key">strippedsize</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block size excluding witness data</span></li>
+      <li><code class="rpc-key">weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block weight as defined in BIP 141</span></li>
+      <li><code class="rpc-key">coinbase_tx</code> <span class="rpc-type">(object)</span> <span class="rpc-desc">Coinbase transaction metadata</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase transaction version</span></li>
+          <li><code class="rpc-key">locktime</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase transaction&#39;s locktime (nLockTime)</span></li>
+          <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase input&#39;s sequence number (nSequence)</span></li>
+          <li><code class="rpc-key">coinbase</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The coinbase input&#39;s script</span></li>
+          <li><code class="rpc-key">witness</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The coinbase input&#39;s first (and only) witness stack element, if present</span></li>
+        </ul></li>
+      <li><code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block height or index</span></li>
+      <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block version</span></li>
+      <li><code class="rpc-key">versionHex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block version formatted in hexadecimal</span></li>
+      <li><code class="rpc-key">merkleroot</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The merkle root</span></li>
+      <li><code class="rpc-key">tx</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">The transaction ids</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+        </ul></li>
+      <li><code class="rpc-key">time</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">mediantime</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The median block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">nonce</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The nonce</span></li>
+      <li><code class="rpc-key">bits</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">nBits: compact representation of the block difficulty target</span></li>
+      <li><code class="rpc-key">target</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The difficulty target</span></li>
+      <li><code class="rpc-key">difficulty</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The difficulty</span></li>
+      <li><code class="rpc-key">chainwork</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Expected number of hashes required to produce the chain up to this block (in hex)</span></li>
+      <li><code class="rpc-key">nTx</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of transactions in the block</span></li>
+      <li><code class="rpc-key">previousblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the previous block (if available)</span></li>
+      <li><code class="rpc-key">nextblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the next block (if available)</span></li>
+    </ul></li>
+  <li><span class="rpc-variant">option 3</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">for verbosity = 2</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the block hash (same as provided)</span></li>
+      <li><code class="rpc-key">confirmations</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of confirmations, or -1 if the block is not on the main chain</span></li>
+      <li><code class="rpc-key">size</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block size</span></li>
+      <li><code class="rpc-key">strippedsize</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block size excluding witness data</span></li>
+      <li><code class="rpc-key">weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block weight as defined in BIP 141</span></li>
+      <li><code class="rpc-key">coinbase_tx</code> <span class="rpc-type">(object)</span> <span class="rpc-desc">Coinbase transaction metadata</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase transaction version</span></li>
+          <li><code class="rpc-key">locktime</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase transaction&#39;s locktime (nLockTime)</span></li>
+          <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase input&#39;s sequence number (nSequence)</span></li>
+          <li><code class="rpc-key">coinbase</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The coinbase input&#39;s script</span></li>
+          <li><code class="rpc-key">witness</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The coinbase input&#39;s first (and only) witness stack element, if present</span></li>
+        </ul></li>
+      <li><code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block height or index</span></li>
+      <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block version</span></li>
+      <li><code class="rpc-key">versionHex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block version formatted in hexadecimal</span></li>
+      <li><code class="rpc-key">merkleroot</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The merkle root</span></li>
+      <li><code class="rpc-key">tx</code> <span class="rpc-type">(array)</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+            <ul class="rpc-schema">
+              <li><code class="rpc-key">txid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction id</span></li>
+              <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction hash (differs from txid for witness transactions)</span></li>
+              <li><code class="rpc-key">size</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The serialized transaction size</span></li>
+              <li><code class="rpc-key">vsize</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The virtual transaction size (differs from size for witness transactions)</span></li>
+              <li><code class="rpc-key">weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The transaction&#39;s weight (between vsize*4-3 and vsize*4)</span></li>
+              <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The version</span></li>
+              <li><code class="rpc-key">locktime</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The lock time</span></li>
+              <li><code class="rpc-key">vin</code> <span class="rpc-type">(array)</span>
+                <ul class="rpc-schema rpc-array">
+                  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+                    <ul class="rpc-schema">
+                      <li><code class="rpc-key">coinbase</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The coinbase value (only if coinbase transaction)</span></li>
+                      <li><code class="rpc-key">txid</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The transaction id (if not coinbase transaction)</span></li>
+                      <li><code class="rpc-key">vout</code> <span class="rpc-type">(number, optional)</span> <span class="rpc-desc">The output number (if not coinbase transaction)</span></li>
+                      <li><code class="rpc-key">scriptSig</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-desc">The script (if not coinbase transaction)</span>
+                        <ul class="rpc-schema">
+                          <li><code class="rpc-key">asm</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Disassembly of the signature script</span></li>
+                          <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The raw signature script bytes, hex-encoded</span></li>
+                        </ul></li>
+                      <li><code class="rpc-key">txinwitness</code> <span class="rpc-type">(array, optional)</span>
+                        <ul class="rpc-schema rpc-array">
+                          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+                        </ul></li>
+                      <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The script sequence number</span></li>
+                    </ul></li>
+                </ul></li>
+              <li><code class="rpc-key">vout</code> <span class="rpc-type">(array)</span>
+                <ul class="rpc-schema rpc-array">
+                  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+                    <ul class="rpc-schema">
+                      <li><code class="rpc-key">value</code> <span class="rpc-type">(number, amount)</span> <span class="rpc-desc">The value in BTC</span></li>
+                      <li><code class="rpc-key">n</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">index</span></li>
+                      <li><code class="rpc-key">scriptPubKey</code> <span class="rpc-type">(object)</span>
+                        <ul class="rpc-schema">
+                          <li><code class="rpc-key">asm</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Disassembly of the output script</span></li>
+                          <li><code class="rpc-key">desc</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Inferred descriptor for the output</span></li>
+                          <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The raw output script bytes, hex-encoded</span></li>
+                          <li><code class="rpc-key">address</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The Bitcoin address (only if a well-defined address exists)</span></li>
+                          <li><code class="rpc-key">type</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The type (one of: nonstandard, anchor, pubkey, pubkeyhash, scripthash, multisig, nulldata, witness_v0_scripthash, witness_v0_keyhash, witness_v1_taproot, witness_unknown)</span></li>
+                        </ul></li>
+                    </ul></li>
+                </ul></li>
+              <li><code class="rpc-key">fee</code> <span class="rpc-type">(number, optional)</span> <span class="rpc-desc">The transaction fee in BTC, omitted if block undo data is not available</span></li>
+              <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hex-encoded transaction data</span></li>
+            </ul></li>
+        </ul></li>
+      <li><code class="rpc-key">time</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">mediantime</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The median block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">nonce</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The nonce</span></li>
+      <li><code class="rpc-key">bits</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">nBits: compact representation of the block difficulty target</span></li>
+      <li><code class="rpc-key">target</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The difficulty target</span></li>
+      <li><code class="rpc-key">difficulty</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The difficulty</span></li>
+      <li><code class="rpc-key">chainwork</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Expected number of hashes required to produce the chain up to this block (in hex)</span></li>
+      <li><code class="rpc-key">nTx</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of transactions in the block</span></li>
+      <li><code class="rpc-key">previousblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the previous block (if available)</span></li>
+      <li><code class="rpc-key">nextblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the next block (if available)</span></li>
+    </ul></li>
+  <li><span class="rpc-variant">option 4</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">for verbosity = 3</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the block hash (same as provided)</span></li>
+      <li><code class="rpc-key">confirmations</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of confirmations, or -1 if the block is not on the main chain</span></li>
+      <li><code class="rpc-key">size</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block size</span></li>
+      <li><code class="rpc-key">strippedsize</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block size excluding witness data</span></li>
+      <li><code class="rpc-key">weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block weight as defined in BIP 141</span></li>
+      <li><code class="rpc-key">coinbase_tx</code> <span class="rpc-type">(object)</span> <span class="rpc-desc">Coinbase transaction metadata</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase transaction version</span></li>
+          <li><code class="rpc-key">locktime</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase transaction&#39;s locktime (nLockTime)</span></li>
+          <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The coinbase input&#39;s sequence number (nSequence)</span></li>
+          <li><code class="rpc-key">coinbase</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The coinbase input&#39;s script</span></li>
+          <li><code class="rpc-key">witness</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The coinbase input&#39;s first (and only) witness stack element, if present</span></li>
+        </ul></li>
+      <li><code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block height or index</span></li>
+      <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block version</span></li>
+      <li><code class="rpc-key">versionHex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block version formatted in hexadecimal</span></li>
+      <li><code class="rpc-key">merkleroot</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The merkle root</span></li>
+      <li><code class="rpc-key">tx</code> <span class="rpc-type">(array)</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+            <ul class="rpc-schema">
+              <li><code class="rpc-key">txid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction id</span></li>
+              <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction hash (differs from txid for witness transactions)</span></li>
+              <li><code class="rpc-key">size</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The serialized transaction size</span></li>
+              <li><code class="rpc-key">vsize</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The virtual transaction size (differs from size for witness transactions)</span></li>
+              <li><code class="rpc-key">weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The transaction&#39;s weight (between vsize*4-3 and vsize*4)</span></li>
+              <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The version</span></li>
+              <li><code class="rpc-key">locktime</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The lock time</span></li>
+              <li><code class="rpc-key">vin</code> <span class="rpc-type">(array)</span>
+                <ul class="rpc-schema rpc-array">
+                  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+                    <ul class="rpc-schema">
+                      <li><code class="rpc-key">coinbase</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The coinbase value (only if coinbase transaction)</span></li>
+                      <li><code class="rpc-key">txid</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The transaction id (if not coinbase transaction)</span></li>
+                      <li><code class="rpc-key">vout</code> <span class="rpc-type">(number, optional)</span> <span class="rpc-desc">The output number (if not coinbase transaction)</span></li>
+                      <li><code class="rpc-key">scriptSig</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-desc">The script (if not coinbase transaction)</span>
+                        <ul class="rpc-schema">
+                          <li><code class="rpc-key">asm</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Disassembly of the signature script</span></li>
+                          <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The raw signature script bytes, hex-encoded</span></li>
+                        </ul></li>
+                      <li><code class="rpc-key">txinwitness</code> <span class="rpc-type">(array, optional)</span>
+                        <ul class="rpc-schema rpc-array">
+                          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+                        </ul></li>
+                      <li><code class="rpc-key">prevout</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-desc">(Only if undo information is available)</span>
+                        <ul class="rpc-schema">
+                          <li><code class="rpc-key">generated</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">Coinbase or not</span></li>
+                          <li><code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The height of the prevout</span></li>
+                          <li><code class="rpc-key">value</code> <span class="rpc-type">(number, amount)</span> <span class="rpc-desc">The value in BTC</span></li>
+                          <li><code class="rpc-key">scriptPubKey</code> <span class="rpc-type">(object)</span>
+                            <ul class="rpc-schema">
+                              <li><code class="rpc-key">asm</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Disassembly of the output script</span></li>
+                              <li><code class="rpc-key">desc</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Inferred descriptor for the output</span></li>
+                              <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The raw output script bytes, hex-encoded</span></li>
+                              <li><code class="rpc-key">address</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The Bitcoin address (only if a well-defined address exists)</span></li>
+                              <li><code class="rpc-key">type</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The type (one of: nonstandard, anchor, pubkey, pubkeyhash, scripthash, multisig, nulldata, witness_v0_scripthash, witness_v0_keyhash, witness_v1_taproot, witness_unknown)</span></li>
+                            </ul></li>
+                        </ul></li>
+                      <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The script sequence number</span></li>
+                    </ul></li>
+                </ul></li>
+              <li><code class="rpc-key">vout</code> <span class="rpc-type">(array)</span>
+                <ul class="rpc-schema rpc-array">
+                  <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+                    <ul class="rpc-schema">
+                      <li><code class="rpc-key">value</code> <span class="rpc-type">(number, amount)</span> <span class="rpc-desc">The value in BTC</span></li>
+                      <li><code class="rpc-key">n</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">index</span></li>
+                      <li><code class="rpc-key">scriptPubKey</code> <span class="rpc-type">(object)</span>
+                        <ul class="rpc-schema">
+                          <li><code class="rpc-key">asm</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Disassembly of the output script</span></li>
+                          <li><code class="rpc-key">desc</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Inferred descriptor for the output</span></li>
+                          <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The raw output script bytes, hex-encoded</span></li>
+                          <li><code class="rpc-key">address</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The Bitcoin address (only if a well-defined address exists)</span></li>
+                          <li><code class="rpc-key">type</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The type (one of: nonstandard, anchor, pubkey, pubkeyhash, scripthash, multisig, nulldata, witness_v0_scripthash, witness_v0_keyhash, witness_v1_taproot, witness_unknown)</span></li>
+                        </ul></li>
+                    </ul></li>
+                </ul></li>
+              <li><code class="rpc-key">fee</code> <span class="rpc-type">(number, optional)</span> <span class="rpc-desc">transaction fee in BTC, omitted if block undo data is not available</span></li>
+              <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hex-encoded transaction data</span></li>
+            </ul></li>
+        </ul></li>
+      <li><code class="rpc-key">time</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">mediantime</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The median block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">nonce</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The nonce</span></li>
+      <li><code class="rpc-key">bits</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">nBits: compact representation of the block difficulty target</span></li>
+      <li><code class="rpc-key">target</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The difficulty target</span></li>
+      <li><code class="rpc-key">difficulty</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The difficulty</span></li>
+      <li><code class="rpc-key">chainwork</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Expected number of hashes required to produce the chain up to this block (in hex)</span></li>
+      <li><code class="rpc-key">nTx</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of transactions in the block</span></li>
+      <li><code class="rpc-key">previousblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the previous block (if available)</span></li>
+      <li><code class="rpc-key">nextblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the next block (if available)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getblock &#34;00000000c937983704a73af28acdec37b049d214adbda81d7e2a3dd146f6ed09&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getblock&#34;, &#34;params&#34;: [&#34;00000000c937983704a73af28acdec37b049d214adbda81d7e2a3dd146f6ed09&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

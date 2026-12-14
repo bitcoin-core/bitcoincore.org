@@ -1,0 +1,35 @@
+---
+name: encryptwallet
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/encryptwallet/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">encryptwallet &#34;passphrase&#34;</pre>
+  <div class="rpc-description"><p>Encrypts the wallet with &#39;passphrase&#39;. This is for first time encryption. After this, any calls that interact with private keys such as sending or signing will require the passphrase to be set prior to making these calls. Use the walletpassphrase call for this, and then walletlock call. If the wallet is already encrypted, use the walletpassphrasechange call. ** IMPORTANT ** For security reasons, the encryption process will generate a new HD seed, resulting in the creation of a fresh set of active descriptors. Therefore, it is crucial to securely back up the newly generated wallet file using the backupwallet RPC.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">passphrase</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The pass phrase to encrypt the wallet with. It must be at least 1 character, but should be long.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+Encrypt your wallet
+&gt; bitcoin-cli encryptwallet &#34;my pass phrase&#34;
+
+Now set the passphrase to use the wallet, such as for signing or sending bitcoin
+&gt; bitcoin-cli walletpassphrase &#34;my pass phrase&#34;
+
+Now we can do something like sign
+&gt; bitcoin-cli signmessage &#34;address&#34; &#34;test message&#34;
+
+Now lock the wallet again by removing the passphrase
+&gt; bitcoin-cli walletlock 
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;encryptwallet&#34;, &#34;params&#34;: [&#34;my pass phrase&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

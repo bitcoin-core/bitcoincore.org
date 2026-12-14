@@ -1,0 +1,25 @@
+---
+name: getblockfrompeer
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/getblockfrompeer/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">getblockfrompeer &#34;blockhash&#34; peer_id</pre>
+  <div class="rpc-description"><p>Attempt to fetch block from a given peer.</p><p>We must have the header for this block, e.g. using submitheader. The block will not have any undo data which can limit the usage of the block data in a context where the undo data is needed. Subsequent calls for the same block may cause the response from the previous peer to be ignored. Peers generally ignore requests for a stale block that they never fully verified, or one that is more than a month old. When a peer does not respond with a block, we will disconnect. Note: The block could be re-pruned as soon as it is received.</p><p>Returns an empty JSON object if the request was successfully scheduled.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">blockhash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block hash to try to fetch</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">peer_id</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The peer to fetch it from (see getpeerinfo for peer IDs)</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getblockfrompeer &#34;00000000c937983704a73af28acdec37b049d214adbda81d7e2a3dd146f6ed09&#34; 0
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getblockfrompeer&#34;, &#34;params&#34;: [&#34;00000000c937983704a73af28acdec37b049d214adbda81d7e2a3dd146f6ed09&#34;, 0]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

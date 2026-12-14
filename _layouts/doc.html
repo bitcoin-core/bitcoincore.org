@@ -37,7 +37,16 @@
     </div>
   </div>
   <article class="page">
-    <h1>{{ custom_title | xml_escape }}</h1>
+    <div class="rpc-titlebar">
+      <h1>{{ custom_title | xml_escape }}</h1>
+      {% if page.structured or page.rawpage %}
+        {% capture method_url %}/en/doc/{{ page.btcversion }}/rpc/{{ page.btcgroup }}/{{ page.name }}/{% endcapture %}
+        <span class="rpc-toggle">
+          {% if page.structured %}<span class="rpc-toggle-active">Structured</span>{% else %}<a href="{{ method_url }}">Structured</a>{% endif %}
+          {% if page.rawpage %}<span class="rpc-toggle-active">Plain text</span>{% else %}<a href="{{ method_url }}raw/">Plain text</a>{% endif %}
+        </span>
+      {% endif %}
+    </div>
     <div class="article-wrap">
       {% if page.btcversion != "index" %}
         {% assign groups = site.doc | where:"btcversion", page.btcversion | group_by:"btcgroup" | sort: "name" %}
@@ -53,7 +62,9 @@
               <div class="toc-drawer js-hide-on-start">
                 <ul>
                   {% for article in group.items %}
+                    {% unless article.rawpage %}
                     <li class="leaf-article"><a href="{{article.url}}">{{article.name}}</a></li>
+                    {% endunless %}
                   {% endfor %}
                 </ul>
               </div>
@@ -64,9 +75,13 @@
       {% endif %}
 
       {% if page.name != "index" and page.name != "rpcindex" %}
+        {% if page.structured %}
+{{ content }}
+        {% else %}
 <span class="doc">
 {% highlight text %}{{ content }}{% endhighlight %}
 </span>
+        {% endif %}
       {% else %}
         {% if page.btcversion != "index" %}
           Select a command group in the menu.
