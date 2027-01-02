@@ -1,0 +1,42 @@
+---
+name: dumptxoutset
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/dumptxoutset/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">dumptxoutset &#34;path&#34; ( &#34;type&#34; {&#34;rollback&#34;:n,&#34;in_memory&#34;:bool,...} )</pre>
+  <div class="rpc-description"><p>Write the serialized UTXO set to a file. This can be used in loadtxoutset afterwards if this snapshot height is supported in the chainparams as well. This creates a temporary UTXO database when rolling back, keeping the main chain intact. Should the node experience an unclean shutdown the temporary database may need to be removed from the datadir manually. For deep rollbacks, make sure to use no RPC timeout (bitcoin-cli -rpcclienttimeout=0) as it may take several minutes.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">path</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Path to the output file. If relative, will be prefixed by datadir.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">type</code> <span class="rpc-type">(string, optional, default=&#34;&#34;)</span> <span class="rpc-desc">The type of snapshot to create. Can be &#34;latest&#34; to create a snapshot of the current UTXO set or &#34;rollback&#34; to temporarily roll back the state of the node to a historical block before creating the snapshot of a historical UTXO set. This parameter can be omitted if a separate &#34;rollback&#34; named parameter is specified indicating the height or hash of a specific historical block. If &#34;rollback&#34; is specified and separate &#34;rollback&#34; named parameter is not specified, this will roll back to the latest valid snapshot block that can currently be loaded with loadtxoutset.</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">options</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-note">(fields may also be passed as named arguments)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">rollback</code> <span class="rpc-type">(one of, optional)</span> <span class="rpc-desc">Height or hash of the block to roll back to before creating the snapshot. Note: The further this number is from the tip, the longer this process will take. Consider setting a higher -rpcclienttimeout value in this case.</span>
+        <ul class="rpc-schema rpc-variants">
+          <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(integer)</span></li>
+          <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span></li>
+        </ul></li>
+      <li><code class="rpc-key">in_memory</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">If true, the temporary UTXO-set database used during rollback is kept entirely in memory. This can significantly speed up the process but requires sufficient free RAM (over 10 GB on mainnet).</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">coins_written</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">the number of coins written in the snapshot</span></li>
+  <li><code class="rpc-key">base_hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the hash of the base of the snapshot</span></li>
+  <li><code class="rpc-key">base_height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">the height of the base of the snapshot</span></li>
+  <li><code class="rpc-key">path</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the absolute path that the snapshot was written to</span></li>
+  <li><code class="rpc-key">txoutset_hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the hash of the UTXO set contents</span></li>
+  <li><code class="rpc-key">nchaintx</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">the number of transactions in the chain up to and including the base block</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli -rpcclienttimeout=0 dumptxoutset utxo.dat latest
+&gt; bitcoin-cli -rpcclienttimeout=0 dumptxoutset utxo.dat rollback
+&gt; bitcoin-cli -rpcclienttimeout=0 -named dumptxoutset utxo.dat rollback=853456
+&gt; bitcoin-cli -rpcclienttimeout=0 -named dumptxoutset utxo.dat rollback=853456 in_memory=true</pre>
+</div>

@@ -1,0 +1,33 @@
+---
+name: signmessage
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/signmessage/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">signmessage &#34;address&#34; &#34;message&#34;</pre>
+  <div class="rpc-description"><p>Sign a message with the private key of an address Requires wallet passphrase to be set with walletpassphrase call if wallet is encrypted.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">address</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The bitcoin address to use for the private key.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">message</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The message to create a signature of.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+Unlock the wallet for 30 seconds
+&gt; bitcoin-cli walletpassphrase &#34;mypassphrase&#34; 30
+
+Create the signature
+&gt; bitcoin-cli signmessage &#34;1D1ZrZNe3JUo7ZycKEYQQiQAWd9y54F4XX&#34; &#34;my message&#34;
+
+Verify the signature
+&gt; bitcoin-cli verifymessage &#34;1D1ZrZNe3JUo7ZycKEYQQiQAWd9y54F4XX&#34; &#34;signature&#34; &#34;my message&#34;
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;signmessage&#34;, &#34;params&#34;: [&#34;1D1ZrZNe3JUo7ZycKEYQQiQAWd9y54F4XX&#34;, &#34;my message&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

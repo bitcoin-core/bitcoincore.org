@@ -1,0 +1,33 @@
+---
+name: abortprivatebroadcast
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/abortprivatebroadcast/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">abortprivatebroadcast &#34;id&#34;</pre>
+  <div class="rpc-description"><p>Abort private broadcast attempts for a transaction currently being privately broadcast. The transaction will be removed from the private broadcast queue. This method is only available when running with -privatebroadcast enabled.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">id</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">A transaction identifier to abort. It will be matched against both txid and wtxid for all transactions in the private broadcast queue.<br>If the provided id matches a txid that corresponds to multiple transactions with different wtxids, multiple transactions will be removed and returned.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">removed_transactions</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">Transactions removed from the private broadcast queue</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">txid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction hash in hex</span></li>
+          <li><code class="rpc-key">wtxid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction witness hash in hex</span></li>
+          <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The serialized, hex-encoded transaction data</span></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli abortprivatebroadcast &#34;id&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;abortprivatebroadcast&#34;, &#34;params&#34;: [&#34;id&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

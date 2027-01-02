@@ -1,0 +1,22 @@
+---
+name: submitheader
+btcversion: 32.0.0
+btcgroup: mining
+permalink: en/doc/32.0.0/rpc/mining/submitheader/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">mining</span></p>
+  <pre class="rpc-synopsis">submitheader &#34;hexdata&#34;</pre>
+  <div class="rpc-description"><p>Decode the given hexdata as a header and submit it as a candidate chain tip if valid. Throws when the header is invalid.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">hexdata</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the hex-encoded block header data</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(null)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli submitheader &#34;aabbcc&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;submitheader&#34;, &#34;params&#34;: [&#34;aabbcc&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

@@ -1,0 +1,62 @@
+---
+name: signrawtransactionwithkey
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/signrawtransactionwithkey/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">signrawtransactionwithkey &#34;hexstring&#34; [&#34;privatekey&#34;,...] ( [{&#34;txid&#34;:&#34;hex&#34;,&#34;vout&#34;:n,&#34;scriptPubKey&#34;:&#34;hex&#34;,&#34;redeemScript&#34;:&#34;hex&#34;,&#34;witnessScript&#34;:&#34;hex&#34;,&#34;amount&#34;:amount},...] &#34;sighashtype&#34; )</pre>
+  <div class="rpc-description"><p>Sign inputs for raw transaction (serialized, hex-encoded). The second argument is an array of base58-encoded private keys that will be the only keys used to sign the transaction. The third optional argument (may be null) is an array of previous transaction outputs that this transaction depends on but may not yet be in the block chain.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">hexstring</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction hex string</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">privkeys</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">The base58-encoded private keys for signing</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">prevtxs</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">The previous dependent transaction outputs</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">txid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction id</span></li>
+          <li><code class="rpc-key">vout</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The output number</span></li>
+          <li><code class="rpc-key">scriptPubKey</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">output script</span></li>
+          <li><code class="rpc-key">redeemScript</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">(required for P2SH) redeem script</span></li>
+          <li><code class="rpc-key">witnessScript</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">(required for P2WSH or P2SH-P2WSH) witness script</span></li>
+          <li><code class="rpc-key">amount</code> <span class="rpc-type">(one of, optional)</span> <span class="rpc-desc">(required for Segwit inputs) the amount spent</span>
+            <ul class="rpc-schema rpc-variants">
+              <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(number)</span></li>
+              <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span></li>
+            </ul></li>
+        </ul></li>
+    </ul></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">sighashtype</code> <span class="rpc-type">(string, optional, default=DEFAULT for Taproot, ALL otherwise)</span> <span class="rpc-desc">The signature hash type. Must be one of:<br>       &#34;DEFAULT&#34;<br>       &#34;ALL&#34;<br>       &#34;NONE&#34;<br>       &#34;SINGLE&#34;<br>       &#34;ALL|ANYONECANPAY&#34;<br>       &#34;NONE|ANYONECANPAY&#34;<br>       &#34;SINGLE|ANYONECANPAY&#34;</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">hex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hex-encoded raw transaction with signature(s)</span></li>
+  <li><code class="rpc-key">complete</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">If the transaction has a complete set of signatures</span></li>
+  <li><code class="rpc-key">errors</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Script verification errors (if there are any)</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">txid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hash of the referenced, previous transaction</span></li>
+          <li><code class="rpc-key">vout</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The index of the output to spent and used as input</span></li>
+          <li><code class="rpc-key">witness</code> <span class="rpc-type">(array)</span>
+            <ul class="rpc-schema rpc-array">
+              <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+            </ul></li>
+          <li><code class="rpc-key">scriptSig</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hex-encoded signature script</span></li>
+          <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Script sequence number</span></li>
+          <li><code class="rpc-key">error</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Verification or signing error related to the input</span></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli signrawtransactionwithkey &#34;myhex&#34; &#34;[\&#34;key1\&#34;,\&#34;key2\&#34;]&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;signrawtransactionwithkey&#34;, &#34;params&#34;: [&#34;myhex&#34;, &#34;[\&#34;key1\&#34;,\&#34;key2\&#34;]&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

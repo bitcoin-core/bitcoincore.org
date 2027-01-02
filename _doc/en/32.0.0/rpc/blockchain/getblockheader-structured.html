@@ -1,0 +1,45 @@
+---
+name: getblockheader
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/getblockheader/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">getblockheader &#34;blockhash&#34; ( verbose )</pre>
+  <div class="rpc-description"><p>If verbose is false, returns a string that is serialized, hex-encoded data for blockheader &#39;hash&#39;. If verbose is true, returns an Object with information about blockheader &lt;hash&gt;.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">blockhash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block hash</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">verbose</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">true for a json object, false for the hex-encoded data</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(one of)</span></p>
+<ul class="rpc-schema rpc-variants">
+  <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">for verbose = true</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the block hash (same as provided)</span></li>
+      <li><code class="rpc-key">confirmations</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of confirmations, or -1 if the block is not on the main chain</span></li>
+      <li><code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block height or index</span></li>
+      <li><code class="rpc-key">version</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block version</span></li>
+      <li><code class="rpc-key">versionHex</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The block version formatted in hexadecimal</span></li>
+      <li><code class="rpc-key">merkleroot</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The merkle root</span></li>
+      <li><code class="rpc-key">time</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">mediantime</code> <span class="rpc-type">(number, unix-time)</span> <span class="rpc-desc">The median block time expressed in UNIX epoch time</span></li>
+      <li><code class="rpc-key">nonce</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The nonce</span></li>
+      <li><code class="rpc-key">bits</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">nBits: compact representation of the block difficulty target</span></li>
+      <li><code class="rpc-key">target</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The difficulty target</span></li>
+      <li><code class="rpc-key">difficulty</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The difficulty</span></li>
+      <li><code class="rpc-key">chainwork</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Expected number of hashes required to produce the current chain</span></li>
+      <li><code class="rpc-key">nTx</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of transactions in the block</span></li>
+      <li><code class="rpc-key">previousblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the previous block (if available)</span></li>
+      <li><code class="rpc-key">nextblockhash</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hash of the next block (if available)</span></li>
+    </ul></li>
+  <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span> <span class="rpc-desc">for verbose=false</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getblockheader &#34;00000000c937983704a73af28acdec37b049d214adbda81d7e2a3dd146f6ed09&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getblockheader&#34;, &#34;params&#34;: [&#34;00000000c937983704a73af28acdec37b049d214adbda81d7e2a3dd146f6ed09&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

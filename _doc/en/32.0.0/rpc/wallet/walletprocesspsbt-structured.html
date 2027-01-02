@@ -1,0 +1,30 @@
+---
+name: walletprocesspsbt
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/walletprocesspsbt/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">walletprocesspsbt &#34;psbt&#34; ( sign &#34;sighashtype&#34; bip32derivs finalize )</pre>
+  <div class="rpc-description"><p>Update a PSBT with input information from our wallet and then sign inputs that we can sign for. Requires wallet passphrase to be set with walletpassphrase call if wallet is encrypted.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">psbt</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction base64 string</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">sign</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">Also sign the transaction when updating (requires wallet to be unlocked)</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">sighashtype</code> <span class="rpc-type">(string, optional, default=DEFAULT for Taproot, ALL otherwise)</span> <span class="rpc-desc">The signature hash type to sign with if not specified by the PSBT. Must be one of<br>       &#34;DEFAULT&#34;<br>       &#34;ALL&#34;<br>       &#34;NONE&#34;<br>       &#34;SINGLE&#34;<br>       &#34;ALL|ANYONECANPAY&#34;<br>       &#34;NONE|ANYONECANPAY&#34;<br>       &#34;SINGLE|ANYONECANPAY&#34;</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">bip32derivs</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">Include BIP 32 derivation paths for public keys if we know them</span></li>
+  <li><span class="rpc-argnum">5.</span> <code class="rpc-key">finalize</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">Also finalize inputs if possible</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">psbt</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The base64-encoded partially signed transaction</span></li>
+  <li><code class="rpc-key">complete</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">If the transaction has a complete set of signatures</span></li>
+  <li><code class="rpc-key">hex</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The hex-encoded network transaction if complete</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli walletprocesspsbt &#34;psbt&#34;</pre>
+</div>

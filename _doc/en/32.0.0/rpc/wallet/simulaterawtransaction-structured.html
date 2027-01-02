@@ -1,0 +1,32 @@
+---
+name: simulaterawtransaction
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/simulaterawtransaction/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">simulaterawtransaction [&#34;rawtx&#34;,...] ( {&#34;include_watchonly&#34;:bool,...} )</pre>
+  <div class="rpc-description"><p>Calculate the balance change resulting in the signing and broadcasting of the given transaction(s).</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">rawtxs</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">An array of hex strings of raw transactions.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">options</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-note">(fields may also be passed as named arguments)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">include_watchonly</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">(DEPRECATED) No longer used</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">balance_change</code> <span class="rpc-type">(number, amount)</span> <span class="rpc-desc">The wallet balance change (negative means decrease).</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli simulaterawtransaction [&#34;myhex&#34;]
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;simulaterawtransaction&#34;, &#34;params&#34;: [[&#34;myhex&#34;]]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

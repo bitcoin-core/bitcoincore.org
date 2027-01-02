@@ -1,0 +1,61 @@
+---
+name: getopenrpcinfo
+btcversion: 32.0.0
+btcgroup: control
+permalink: en/doc/32.0.0/rpc/control/getopenrpcinfo/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">control</span></p>
+  <pre class="rpc-synopsis">getopenrpcinfo ( show_hidden )</pre>
+  <div class="rpc-description"><p>Returns an OpenRPC document for currently available RPC commands.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">show_hidden</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Also include hidden RPC commands and arguments.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">openrpc</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">OpenRPC specification version.</span></li>
+  <li><code class="rpc-key">info</code> <span class="rpc-type">(object)</span> <span class="rpc-desc">Metadata about this JSON-RPC interface.</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">title</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">API title.</span></li>
+      <li><code class="rpc-key">version</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Bitcoin Core version string.</span></li>
+      <li><code class="rpc-key">description</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">API description.</span></li>
+    </ul></li>
+  <li><code class="rpc-key">methods</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">Documented RPC methods.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Method name.</span></li>
+          <li><code class="rpc-key">description</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Method description.</span></li>
+          <li><code class="rpc-key">params</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">Method parameters.</span>
+            <ul class="rpc-schema rpc-array">
+              <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+                <ul class="rpc-schema">
+                  <li><code class="rpc-key">name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Parameter name.</span></li>
+                  <li><code class="rpc-key">required</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">Whether the parameter is required.</span></li>
+                  <li><code class="rpc-key">schema</code> <span class="rpc-type">(any)</span> <span class="rpc-desc">JSON Schema for the parameter.</span></li>
+                  <li><code class="rpc-key">description</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">Parameter description.</span></li>
+                  <li><code class="rpc-key">x-bitcoin-aliases</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Alternative parameter names.</span>
+                    <ul class="rpc-schema rpc-array">
+                      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+                    </ul></li>
+                  <li><code class="rpc-key">x-bitcoin-placeholder</code> <span class="rpc-type">(boolean, optional)</span> <span class="rpc-desc">Whether the parameter is retained only for compatibility.</span></li>
+                  <li><code class="rpc-key">x-bitcoin-also-positional</code> <span class="rpc-type">(boolean, optional)</span> <span class="rpc-desc">Whether the parameter can also be passed positionally.</span></li>
+                </ul></li>
+            </ul></li>
+          <li><code class="rpc-key">result</code> <span class="rpc-type">(object)</span> <span class="rpc-desc">Method result.</span>
+            <ul class="rpc-schema">
+              <li><code class="rpc-key">name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Result name.</span></li>
+              <li><code class="rpc-key">schema</code> <span class="rpc-type">(any)</span> <span class="rpc-desc">JSON Schema for the result. Numeric schemas may include &#34;x-bitcoin-unit&#34; property: &#34;amount&#34; which denotes a Bitcoin amount in BTC.</span></li>
+            </ul></li>
+          <li><code class="rpc-key">x-bitcoin-category</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">RPC category.</span></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getopenrpcinfo 
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getopenrpcinfo&#34;, &#34;params&#34;: []}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

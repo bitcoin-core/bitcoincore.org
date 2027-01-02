@@ -1,0 +1,55 @@
+---
+name: createpsbt
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/createpsbt/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">createpsbt [{&#34;txid&#34;:&#34;hex&#34;,&#34;vout&#34;:n,&#34;sequence&#34;:n},...] [{&#34;address&#34;:amount,...},{&#34;data&#34;:&#34;hex&#34;},...] ( locktime replaceable version psbt_version )</pre>
+  <div class="rpc-description"><p>Creates a transaction in the Partially Signed Transaction format. Implements the Creator role. Note that the transaction&#39;s inputs are not signed, and it is not stored in the wallet or transmitted to the network.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">inputs</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">The inputs</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">txid</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The transaction id</span></li>
+          <li><code class="rpc-key">vout</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The output number</span></li>
+          <li><code class="rpc-key">sequence</code> <span class="rpc-type">(number, optional, default=depends on the value of the &#39;replaceable&#39; and &#39;locktime&#39; arguments)</span> <span class="rpc-desc">The sequence number</span></li>
+        </ul></li>
+    </ul></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">outputs</code> <span class="rpc-type">(one of)</span> <span class="rpc-desc">The outputs specified as key-value pairs.<br>Each key may only appear once, i.e. there can only be one &#39;data&#39; output, and no address may be duplicated.<br>At least one output of either type must be specified.<br>For compatibility reasons, a dictionary, which holds the key-value pairs directly, is also<br>                             accepted as second parameter.</span>
+    <ul class="rpc-schema rpc-variants">
+      <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(array)</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(any of)</span>
+            <ul class="rpc-schema rpc-variants">
+              <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(object)</span> <span class="rpc-desc">A key-value pair. The key (string) is the bitcoin address, the value (float or string) is the amount in BTC</span>
+                <ul class="rpc-schema">
+                  <li><code class="rpc-key">...</code> <span class="rpc-type">(one of, optional)</span>
+                    <ul class="rpc-schema rpc-variants">
+                      <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(number)</span></li>
+                      <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span></li>
+                    </ul></li>
+                </ul></li>
+              <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(object)</span>
+                <ul class="rpc-schema">
+                  <li><code class="rpc-key">data</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">A key-value pair. The key must be &#34;data&#34;, the value is hex-encoded data that becomes a part of an OP_RETURN output</span></li>
+                </ul></li>
+            </ul></li>
+        </ul></li>
+      <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(object)</span></li>
+    </ul></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">locktime</code> <span class="rpc-type">(number, optional, default=0)</span> <span class="rpc-desc">Raw locktime. Non-0 value also locktime-activates inputs</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">replaceable</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">Marks this transaction as BIP125-replaceable.<br>Allows this transaction to be replaced by a transaction with higher fees. If provided, it is an error if explicit sequence numbers are incompatible.</span></li>
+  <li><span class="rpc-argnum">5.</span> <code class="rpc-key">version</code> <span class="rpc-type">(number, optional, default=2)</span> <span class="rpc-desc">Transaction version</span></li>
+  <li><span class="rpc-argnum">6.</span> <code class="rpc-key">psbt_version</code> <span class="rpc-type">(number, optional, default=2)</span> <span class="rpc-desc">The PSBT version number to use.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli createpsbt &#34;[{\&#34;txid\&#34;:\&#34;myid\&#34;,\&#34;vout\&#34;:0}]&#34; &#34;[{\&#34;address\&#34;:0.01}]&#34;</pre>
+</div>

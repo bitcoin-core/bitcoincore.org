@@ -1,0 +1,24 @@
+---
+name: addnode
+btcversion: 32.0.0
+btcgroup: network
+permalink: en/doc/32.0.0/rpc/network/addnode/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">network</span></p>
+  <pre class="rpc-synopsis">addnode &#34;node&#34; &#34;command&#34; ( v2transport )</pre>
+  <div class="rpc-description"><p>Attempts to add or remove a node from the addnode list. Or try a connection to a node once. Nodes added using addnode (or -connect) are protected from DoS disconnection and are not required to be full nodes/support SegWit as other outbound peers are (though such peers will not be synced from). Addnode connections are limited to 8 at a time and are counted separately from the -maxconnections limit.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">node</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The IP address/hostname optionally followed by :port of the peer to connect to</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">command</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">&#39;add&#39; to add a node to the list, &#39;remove&#39; to remove a node from the list, &#39;onetry&#39; to try a connection to the node once</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">v2transport</code> <span class="rpc-type">(boolean, optional, default=set by -v2transport)</span> <span class="rpc-desc">Attempt to connect using BIP324 v2 transport protocol (ignored for &#39;remove&#39; command)</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(null)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli addnode &#34;192.168.0.6:8333&#34; &#34;onetry&#34; true
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;addnode&#34;, &#34;params&#34;: [&#34;192.168.0.6:8333&#34;, &#34;onetry&#34;, true]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

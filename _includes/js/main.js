@@ -90,3 +90,21 @@ $(function() {
     }
   })
 });
+
+// RPC docs fold toggle on schema rows that have children
+$(function() {
+  $(".rpc-doc ul.rpc-schema li").each(function(){
+    var row = $(this);
+    if (row.children("ul").length == 0) {
+      return;
+    }
+    var button = $('<button type="button" class="rpc-fold" aria-expanded="true" aria-label="Collapse"></button>');
+    button.click(function(){
+      row.toggleClass("rpc-collapsed");
+      var collapsed = row.hasClass("rpc-collapsed");
+      button.attr("aria-expanded", String(!collapsed));
+      button.attr("aria-label", collapsed ? "Expand" : "Collapse");
+    });
+    row.prepend(button);
+  });
+});

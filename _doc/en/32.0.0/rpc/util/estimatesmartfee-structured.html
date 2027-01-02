@@ -1,0 +1,46 @@
+---
+name: estimatesmartfee
+btcversion: 32.0.0
+btcgroup: util
+permalink: en/doc/32.0.0/rpc/util/estimatesmartfee/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">util</span></p>
+  <pre class="rpc-synopsis">estimatesmartfee conf_target ( &#34;estimate_mode&#34; {&#34;fee_rate_estimator&#34;:&#34;str&#34;,&#34;verbosity&#34;:n} )</pre>
+  <div class="rpc-description"><p>Estimates the approximate fee per kilobyte needed for a transaction to begin confirmation within conf_target blocks if possible and return the number of blocks for which the estimate is valid. Uses virtual transaction size as defined in BIP 141 (witness data is discounted).</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">conf_target</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Confirmation target in blocks (1 - 1008)</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">estimate_mode</code> <span class="rpc-type">(string, optional, default=&#34;economical&#34;)</span> <span class="rpc-desc">The fee estimate mode.<br>unset, economical, conservative <br>unset means no mode set (default mode will be used). <br>economical mode potentially returns a lower fee rate estimate.<br>conservative potentially returns a higher fee rate estimate.</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">options</code> <span class="rpc-type">(object, optional)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">fee_rate_estimator</code> <span class="rpc-type">(string, optional, default=&#34;auto&#34;)</span> <span class="rpc-desc">Selects which fee rate estimator to use.<br>&#34;auto&#34; (the default) combines both estimators, returning the lower of the block policy and<br>mempool fee rate estimates. If the mempool fee rate estimator cannot produce an estimate, the<br>block policy fee rate estimate is returned instead. An error is returned only if the block<br>policy fee rate estimate is unavailable.<br>&#34;block_policy&#34; uses only the block policy fee rate estimator.<br>&#34;mempool_policy&#34; uses only the mempool fee rate estimator.</span></li>
+      <li><code class="rpc-key">verbosity</code> <span class="rpc-type">(number, optional, default=1)</span> <span class="rpc-desc">1 returns feerate or errors. 2 also returns &#34;mempool_health_statistics&#34;.</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">feerate</code> <span class="rpc-type">(number, optional)</span> <span class="rpc-desc">estimate fee rate in BTC/kvB (only present if no errors were encountered)</span></li>
+  <li><code class="rpc-key">estimator</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">the fee estimator used to produce the result (only present for successful estimates when fee_rate_estimator is &#34;auto&#34;)</span></li>
+  <li><code class="rpc-key">errors</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Errors encountered during processing (if there are any)</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><code class="rpc-key">blocks</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">the confirmation target in blocks for the returned fee rate estimate.<br>For the block policy fee rate estimator, this is the target the estimate was found at, clamped to at<br>least 2 and at most the estimator&#39;s maximum usable target. For the mempool fee rate<br>estimator, it is always 2.</span></li>
+  <li><code class="rpc-key">mempool_health_statistics</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Health statistics for the most recently mined blocks tracked by the mempool fee rate estimator (only present when verbosity &gt;= 2)</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(object)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">block_height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Block height</span></li>
+          <li><code class="rpc-key">block_weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Total weight of non-coinbase transactions in the block</span></li>
+          <li><code class="rpc-key">mempool_txs_weight</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Total weight of transactions removed from the mempool for this block</span></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli estimatesmartfee 6
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;estimatesmartfee&#34;, &#34;params&#34;: [6]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

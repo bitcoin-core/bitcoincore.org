@@ -1,0 +1,45 @@
+---
+name: deriveaddresses
+btcversion: 32.0.0
+btcgroup: util
+permalink: en/doc/32.0.0/rpc/util/deriveaddresses/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">util</span></p>
+  <pre class="rpc-synopsis">deriveaddresses &#34;descriptor&#34; ( range )</pre>
+  <div class="rpc-description"><p>Derives one or more addresses corresponding to an output descriptor. Examples of output descriptors are:<br>&nbsp;&nbsp;&nbsp;&nbsp;pkh(&lt;pubkey&gt;)                                     P2PKH outputs for the given pubkey<br>&nbsp;&nbsp;&nbsp;&nbsp;wpkh(&lt;pubkey&gt;)                                    Native segwit P2PKH outputs for the given pubkey<br>&nbsp;&nbsp;&nbsp;&nbsp;sh(multi(&lt;n&gt;,&lt;pubkey&gt;,&lt;pubkey&gt;,...))              P2SH-multisig outputs for the given threshold and pubkeys<br>&nbsp;&nbsp;&nbsp;&nbsp;raw(&lt;hex script&gt;)                                 Outputs whose output script equals the specified hex-encoded bytes<br>&nbsp;&nbsp;&nbsp;&nbsp;tr(&lt;pubkey&gt;,multi_a(&lt;n&gt;,&lt;pubkey&gt;,&lt;pubkey&gt;,...))   P2TR-multisig outputs for the given threshold and pubkeys</p><p>In the above, &lt;pubkey&gt; either refers to a fixed public key in hexadecimal notation, or to an xpub/xprv optionally followed by one or more path elements separated by &#34;/&#34;, where &#34;h&#34; represents a hardened child key. For more information on output descriptors, see the documentation in the doc/descriptors.md file.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">descriptor</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The descriptor.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">range</code> <span class="rpc-type">(one of, optional)</span> <span class="rpc-desc">If a ranged descriptor is used, this specifies the end or the range (in [begin,end] notation) to derive.</span>
+    <ul class="rpc-schema rpc-variants">
+      <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(number)</span></li>
+      <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(array)</span>
+        <ul class="rpc-schema">
+          <li><code class="rpc-key">[0]</code> <span class="rpc-type">(number)</span></li>
+          <li><code class="rpc-key">[1]</code> <span class="rpc-type">(number)</span></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(one of)</span></p>
+<ul class="rpc-schema rpc-variants">
+  <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(array)</span> <span class="rpc-desc">for single derivation descriptors</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(array)</span> <span class="rpc-desc">for multipath descriptors</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(array)</span>
+        <ul class="rpc-schema rpc-array">
+          <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+        </ul></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">First three native segwit receive addresses
+&gt; bitcoin-cli deriveaddresses &#34;wpkh([d34db33f/84h/0h/0h]xpub6DJ2dNUysrn5Vt36jH2KLBT2i1auw1tTSSomg8PhqNiUtx8QX2SvC9nrHu81fT41fvDUnhMjEzQgXnQjKEu3oaqMSzhSrHMxyyoEAmUHQbY/0/*)#cjjspncu&#34; &#34;[0,2]&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;deriveaddresses&#34;, &#34;params&#34;: [&#34;wpkh([d34db33f/84h/0h/0h]xpub6DJ2dNUysrn5Vt36jH2KLBT2i1auw1tTSSomg8PhqNiUtx8QX2SvC9nrHu81fT41fvDUnhMjEzQgXnQjKEu3oaqMSzhSrHMxyyoEAmUHQbY/0/*)#cjjspncu&#34;, &#34;[0,2]&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

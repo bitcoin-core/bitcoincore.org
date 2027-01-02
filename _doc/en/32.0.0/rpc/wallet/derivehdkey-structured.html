@@ -1,0 +1,34 @@
+---
+name: derivehdkey
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/derivehdkey/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">derivehdkey &#34;path&#34; ( {&#34;private&#34;:bool,&#34;hdkey&#34;:&#34;str&#34;,...} )</pre>
+  <div class="rpc-description"><p>Derive extended public or private key from HD key in the wallet at a given path. Derivation uses wallet private key material.</p><p>Requires wallet passphrase to be set with walletpassphrase call if wallet is encrypted.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">path</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">BIP 32 derivation path with at least one hardened step.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">options</code> <span class="rpc-type">(object, optional)</span> <span class="rpc-note">(fields may also be passed as named arguments)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">private</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Show private key</span></li>
+      <li><code class="rpc-key">hdkey</code> <span class="rpc-type">(string, optional, default=Either the HD key of an unused(KEY) descriptor, or any other active descriptor.)</span> <span class="rpc-desc">The HD key that the wallet knows the private key of, listed using &#39;gethdkeys&#39;, to use for derivation</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">origin</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Fingerprint and path for use in descriptors</span></li>
+  <li><code class="rpc-key">xpub</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The extended public key</span></li>
+  <li><code class="rpc-key">xprv</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">The extended private key if &#34;private&#34; is true</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli derivehdkey m/87h/0h/0h
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;derivehdkey&#34;, &#34;params&#34;: [&#34;m/87h/0h/0h&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; bitcoin-cli -named derivehdkey path=m/87h/0h/0h private=true
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;derivehdkey&#34;, &#34;params&#34;: {&#34;path&#34;:&#34;m/87h/0h/0h&#34;,&#34;private&#34;:&#34;true&#34;}}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

@@ -1,0 +1,40 @@
+---
+name: createmultisig
+btcversion: 32.0.0
+btcgroup: util
+permalink: en/doc/32.0.0/rpc/util/createmultisig/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">util</span></p>
+  <pre class="rpc-synopsis">createmultisig nrequired [&#34;key&#34;,...] ( &#34;address_type&#34; )</pre>
+  <div class="rpc-description"><p>Creates a multi-signature address with n signatures of m keys required. It returns a json object with the address and redeemScript.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">nrequired</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The number of required signatures out of the m keys.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">keys</code> <span class="rpc-type">(array)</span> <span class="rpc-desc">The hex-encoded public keys.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">address_type</code> <span class="rpc-type">(string, optional, default=&#34;legacy&#34;)</span> <span class="rpc-desc">The address type to use. Options are &#34;legacy&#34;, &#34;p2sh-segwit&#34;, and &#34;bech32&#34;.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">address</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The value of the new multisig address.</span></li>
+  <li><code class="rpc-key">redeemScript</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The string value of the hex-encoded redemption script.</span></li>
+  <li><code class="rpc-key">descriptor</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The descriptor for this multisig</span></li>
+  <li><code class="rpc-key">warnings</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Any warnings resulting from the creation of this multisig</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+Create a multisig address from 2 public keys
+&gt; bitcoin-cli createmultisig 2 &#34;[\&#34;03789ed0bb717d88f7d321a368d905e7430207ebbd82bd342cf11ae157a7ace5fd\&#34;,\&#34;03dbc6764b8884a92e871274b87583e6d5c2a58819473e17e107ef3f6aa5a61626\&#34;]&#34;
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;createmultisig&#34;, &#34;params&#34;: [2, [&#34;03789ed0bb717d88f7d321a368d905e7430207ebbd82bd342cf11ae157a7ace5fd&#34;,&#34;03dbc6764b8884a92e871274b87583e6d5c2a58819473e17e107ef3f6aa5a61626&#34;]]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

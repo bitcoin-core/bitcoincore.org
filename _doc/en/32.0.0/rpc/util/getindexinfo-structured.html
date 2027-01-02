@@ -1,0 +1,31 @@
+---
+name: getindexinfo
+btcversion: 32.0.0
+btcgroup: util
+permalink: en/doc/32.0.0/rpc/util/getindexinfo/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">util</span></p>
+  <pre class="rpc-synopsis">getindexinfo ( &#34;index_name&#34; )</pre>
+  <div class="rpc-description"><p>Returns the status of one or all available indices currently running in the node.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">index_name</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">Filter results for an index with a specific name.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">...</code> <span class="rpc-type">(object, optional)</span>
+    <ul class="rpc-schema">
+      <li><code class="rpc-key">synced</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">Whether the index is synced or not</span></li>
+      <li><code class="rpc-key">best_block_height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">The block height to which the index is synced</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli getindexinfo 
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getindexinfo&#34;, &#34;params&#34;: []}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; bitcoin-cli getindexinfo txindex
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getindexinfo&#34;, &#34;params&#34;: [&#34;txindex&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

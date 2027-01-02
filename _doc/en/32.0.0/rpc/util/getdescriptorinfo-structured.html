@@ -1,0 +1,34 @@
+---
+name: getdescriptorinfo
+btcversion: 32.0.0
+btcgroup: util
+permalink: en/doc/32.0.0/rpc/util/getdescriptorinfo/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">util</span></p>
+  <pre class="rpc-synopsis">getdescriptorinfo &#34;descriptor&#34;</pre>
+  <div class="rpc-description"><p>Analyses a descriptor.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">descriptor</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The descriptor.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">descriptor</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The descriptor, without private keys. For a multipath descriptor, only the first will be returned.</span></li>
+  <li><code class="rpc-key">multipath_expansion</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">All descriptors produced by expanding multipath derivation elements. Only if the provided descriptor specifies multipath derivation elements.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><code class="rpc-key">checksum</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The checksum for the input descriptor</span></li>
+  <li><code class="rpc-key">isrange</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">Whether the descriptor is ranged</span></li>
+  <li><code class="rpc-key">issolvable</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">Whether the descriptor is solvable</span></li>
+  <li><code class="rpc-key">hasprivatekeys</code> <span class="rpc-type">(boolean)</span> <span class="rpc-desc">Whether the input descriptor contained at least one private key</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">Analyse a descriptor
+&gt; bitcoin-cli getdescriptorinfo &#34;wpkh([d34db33f/84h/0h/0h]0279be667ef9dcbbac55a06295Ce870b07029Bfcdb2dce28d959f2815b16f81798)&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;getdescriptorinfo&#34;, &#34;params&#34;: [&#34;wpkh([d34db33f/84h/0h/0h]0279be667ef9dcbbac55a06295Ce870b07029Bfcdb2dce28d959f2815b16f81798)&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

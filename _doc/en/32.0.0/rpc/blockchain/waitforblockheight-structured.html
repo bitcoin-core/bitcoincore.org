@@ -1,0 +1,27 @@
+---
+name: waitforblockheight
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/waitforblockheight/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">waitforblockheight height ( timeout )</pre>
+  <div class="rpc-description"><p>Waits for (at least) block height and returns the height and hash of the current tip.</p><p>Returns the current block on timeout or exit.</p><p>Make sure to use no RPC timeout (bitcoin-cli -rpcclienttimeout=0)</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Block height to wait for.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">timeout</code> <span class="rpc-type">(number, optional, default=0)</span> <span class="rpc-desc">Time in milliseconds to wait for a response. 0 indicates no timeout.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The blockhash</span></li>
+  <li><code class="rpc-key">height</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">Block height</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli waitforblockheight 100 1000
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;waitforblockheight&#34;, &#34;params&#34;: [100, 1000]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

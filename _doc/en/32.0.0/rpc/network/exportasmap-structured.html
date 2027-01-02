@@ -1,0 +1,27 @@
+---
+name: exportasmap
+btcversion: 32.0.0
+btcgroup: network
+permalink: en/doc/32.0.0/rpc/network/exportasmap/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">network</span></p>
+  <pre class="rpc-synopsis">exportasmap &#34;path&#34;</pre>
+  <div class="rpc-description"><p>Export the embedded ASMap data to a file. Any existing file at the path will be overwritten.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">path</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">Path to the output file. If relative, will be prefixed by datadir.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">path</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the absolute path that the ASMap data was written to</span></li>
+  <li><code class="rpc-key">bytes_written</code> <span class="rpc-type">(number)</span> <span class="rpc-desc">the number of bytes written to the file</span></li>
+  <li><code class="rpc-key">file_hash</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">the SHA256 hash of the exported ASMap data</span></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli exportasmap &#34;asmap.dat&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;exportasmap&#34;, &#34;params&#34;: [&#34;asmap.dat&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

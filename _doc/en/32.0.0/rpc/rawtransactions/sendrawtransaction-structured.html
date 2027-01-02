@@ -1,0 +1,41 @@
+---
+name: sendrawtransaction
+btcversion: 32.0.0
+btcgroup: rawtransactions
+permalink: en/doc/32.0.0/rpc/rawtransactions/sendrawtransaction/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">rawtransactions</span></p>
+  <pre class="rpc-synopsis">sendrawtransaction &#34;hexstring&#34; ( maxfeerate maxburnamount )</pre>
+  <div class="rpc-description"><p>Submit a raw transaction (serialized, hex-encoded) to the network.</p><p>If -privatebroadcast is disabled, then the transaction will be put into the local mempool of the node and will be sent unconditionally to all currently connected peers, so using sendrawtransaction for manual rebroadcast will degrade privacy by leaking the transaction&#39;s origin, as nodes will normally not rebroadcast non-wallet transactions already in their mempool.</p><p>If -privatebroadcast is enabled, then the transaction will be sent via dedicated, short-lived connections to Tor or I2P peers, or to IPv4/IPv6 peers via the Tor network. This provides best-effort concealment of the transaction&#39;s origin. Private broadcast is experimental and may change in future releases. Submission does not itself add the transaction to the local mempool; normal mempool acceptance and relay apply when it is received back from the network. The private broadcast queue is bounded: when it is full, this RPC fails and the transaction is not scheduled until an existing one completes or is aborted. Use getprivatebroadcastinfo to inspect the queue and abortprivatebroadcast to abort.</p><p>A specific exception, RPC_TRANSACTION_ALREADY_IN_UTXO_SET, may throw if the transaction cannot be added to the mempool.</p><p>Related RPCs: createrawtransaction, signrawtransactionwithkey</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">hexstring</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The hex string of the raw transaction</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">maxfeerate</code> <span class="rpc-type">(one of, optional, default=&#34;0.10&#34;)</span> <span class="rpc-desc">Reject transactions whose fee rate is higher than the specified value, expressed in BTC/kvB.<br>Fee rates larger than 1BTC/kvB are rejected.<br>Set to 0 to accept any fee rate.</span>
+    <ul class="rpc-schema rpc-variants">
+      <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(number)</span></li>
+      <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">maxburnamount</code> <span class="rpc-type">(one of, optional, default=&#34;0.00&#34;)</span> <span class="rpc-desc">Reject transactions with provably unspendable outputs (e.g. &#39;datacarrier&#39; outputs that use the OP_RETURN opcode) greater than the specified value, expressed in BTC.<br>If burning funds through unspendable outputs is desired, increase this value.<br>This check is based on heuristics and does not guarantee spendability of outputs.</span>
+    <ul class="rpc-schema rpc-variants">
+      <li><span class="rpc-variant">option 1</span> <span class="rpc-type">(number)</span></li>
+      <li><span class="rpc-variant">option 2</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(string)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">
+Create a transaction
+&gt; bitcoin-cli createrawtransaction &#34;[{\&#34;txid\&#34; : \&#34;mytxid\&#34;,\&#34;vout\&#34;:0}]&#34; &#34;{\&#34;myaddress\&#34;:0.01}&#34;
+Sign the transaction, and get back the hex
+&gt; bitcoin-cli signrawtransactionwithwallet &#34;myhex&#34;
+
+Send the transaction (signed hex)
+&gt; bitcoin-cli sendrawtransaction &#34;signedhex&#34;
+
+As a JSON-RPC call
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;sendrawtransaction&#34;, &#34;params&#34;: [&#34;signedhex&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

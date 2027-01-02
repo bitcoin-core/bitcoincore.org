@@ -1,0 +1,38 @@
+---
+name: createwallet
+btcversion: 32.0.0
+btcgroup: wallet
+permalink: en/doc/32.0.0/rpc/wallet/createwallet/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">wallet</span></p>
+  <pre class="rpc-synopsis">createwallet &#34;wallet_name&#34; ( disable_private_keys blank &#34;passphrase&#34; avoid_reuse descriptors load_on_startup external_signer )</pre>
+  <div class="rpc-description"><p>Creates and loads a new wallet.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">wallet_name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The name for the new wallet. If this is a path, the wallet will be created at the path location.</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">disable_private_keys</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Disable the possibility of private keys (only watchonlys are possible in this mode).</span></li>
+  <li><span class="rpc-argnum">3.</span> <code class="rpc-key">blank</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Create a blank wallet. A blank wallet has no keys.</span></li>
+  <li><span class="rpc-argnum">4.</span> <code class="rpc-key">passphrase</code> <span class="rpc-type">(string, optional)</span> <span class="rpc-desc">Encrypt the wallet with this passphrase.</span></li>
+  <li><span class="rpc-argnum">5.</span> <code class="rpc-key">avoid_reuse</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Keep track of coin reuse, and treat dirty and clean coins differently with privacy considerations in mind.</span></li>
+  <li><span class="rpc-argnum">6.</span> <code class="rpc-key">descriptors</code> <span class="rpc-type">(boolean, optional, default=true)</span> <span class="rpc-desc">If set, must be &#34;true&#34;</span></li>
+  <li><span class="rpc-argnum">7.</span> <code class="rpc-key">load_on_startup</code> <span class="rpc-type">(boolean, optional)</span> <span class="rpc-desc">Save wallet name to persistent settings and load on startup. True to add wallet to startup list, false to remove, null to leave unchanged.</span></li>
+  <li><span class="rpc-argnum">8.</span> <code class="rpc-key">external_signer</code> <span class="rpc-type">(boolean, optional, default=false)</span> <span class="rpc-desc">Use an external signer such as a hardware wallet. Requires -signer to be configured. Wallet creation will fail if keys cannot be fetched. Requires disable_private_keys and descriptors set to true.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(object)</span></p>
+<ul class="rpc-schema">
+  <li><code class="rpc-key">name</code> <span class="rpc-type">(string)</span> <span class="rpc-desc">The wallet name if created successfully. If the wallet was created using a full path, the wallet_name will be the full path.</span></li>
+  <li><code class="rpc-key">warnings</code> <span class="rpc-type">(array, optional)</span> <span class="rpc-desc">Warning messages, if any, related to creating and loading the wallet.</span>
+    <ul class="rpc-schema rpc-array">
+      <li><span class="rpc-variant">each item</span> <span class="rpc-type">(string)</span></li>
+    </ul></li>
+</ul>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli createwallet &#34;testwallet&#34;
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;createwallet&#34;, &#34;params&#34;: [&#34;testwallet&#34;]}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/
+&gt; bitcoin-cli -named createwallet wallet_name=descriptors avoid_reuse=true load_on_startup=true
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;createwallet&#34;, &#34;params&#34;: {&#34;wallet_name&#34;:&#34;descriptors&#34;,&#34;avoid_reuse&#34;:true,&#34;load_on_startup&#34;:true}}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>

@@ -1,0 +1,23 @@
+---
+name: verifychain
+btcversion: 32.0.0
+btcgroup: blockchain
+permalink: en/doc/32.0.0/rpc/blockchain/verifychain/
+structured: true
+---
+
+<div class="rpc-doc">
+  <p class="rpc-meta"><span class="rpc-badge">blockchain</span></p>
+  <pre class="rpc-synopsis">verifychain ( checklevel nblocks )</pre>
+  <div class="rpc-description"><p>Verifies blockchain database.</p></div>
+  <h2 class="rpc-section">Arguments</h2>
+  <ul class="rpc-schema rpc-args">
+  <li><span class="rpc-argnum">1.</span> <code class="rpc-key">checklevel</code> <span class="rpc-type">(number, optional, default=3, range=0-4)</span> <span class="rpc-desc">How thorough the block verification is:<br>- level 0 reads the blocks from disk<br>- level 1 verifies block validity<br>- level 2 verifies undo data<br>- level 3 checks disconnection of tip blocks<br>- level 4 tries to reconnect the blocks<br>- each level includes the checks of the previous levels</span></li>
+  <li><span class="rpc-argnum">2.</span> <code class="rpc-key">nblocks</code> <span class="rpc-type">(number, optional, default=6, 0=all)</span> <span class="rpc-desc">The number of blocks to check.</span></li>
+</ul>
+  <h2 class="rpc-section">Result</h2>
+  <p class="rpc-result-head"><span class="rpc-type">(boolean)</span></p>
+  <h2 class="rpc-section">Examples</h2>
+  <pre class="rpc-examples">&gt; bitcoin-cli verifychain 
+&gt; curl --user myusername --data-binary &#39;{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: &#34;curltest&#34;, &#34;method&#34;: &#34;verifychain&#34;, &#34;params&#34;: []}&#39; -H &#39;content-type: application/json&#39; http://127.0.0.1:8332/</pre>
+</div>
